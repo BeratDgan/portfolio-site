@@ -44,10 +44,22 @@ export const PROJECTS = [
 ] as const
 
 export const GROUP_ITEMS = [
-  ['Azure — AKS, ACR, Key Vault', 'AWS — ECS Fargate, ECR, IAM', 'ALB, ACM, Secrets Manager', 'Terraform', 'Linux, Cloudflare'],
-  ['Docker, Kubernetes, Helm', 'Git, GitHub Actions', 'Argo CD, Argo Rollouts', 'Istio'],
-  ['Prometheus, Grafana', 'Loki, Alertmanager', 'CloudWatch, SNS, EventBridge', 'Trivy, External Secrets Operator', 'Velero'],
-  ['Node.js, JavaScript, TypeScript', 'Python, C# / .NET Core', 'Next.js, REST API', 'PostgreSQL, MongoDB', 'Redis, Qdrant, Socket.io'],
+  ['AWS — EKS, ECS Fargate, ECR, IAM', 'S3, Secrets Manager, ALB, ACM', 'Azure — AKS, ACR, Key Vault', 'Terraform, Terragrunt', 'Linux, Cloudflare'],
+  ['Docker, Kubernetes, Helm', 'Git, GitHub Actions, Jenkins', 'Argo CD, Argo Rollouts', 'Istio'],
+  ['Prometheus, Grafana', 'Loki, Alertmanager', 'CloudWatch, SNS, EventBridge', 'Trivy, Kyverno, Keycloak', 'External Secrets Operator, Velero'],
+  ['Node.js, JavaScript, TypeScript', 'Python, C# / .NET Core', 'Next.js, REST API', 'PostgreSQL, MongoDB', 'Kafka, Redis, Qdrant'],
+] as const
+
+// Professional certifications, verified through Credly.
+export const CREDENTIALS = [
+  {
+    name: 'AWS Certified Cloud Practitioner',
+    code: 'CLF-C02',
+    issuer: 'Amazon Web Services',
+    issued: '2026-12',
+    expires: '2029-12',
+    url: 'https://www.credly.com/badges/22d99955-0a94-4a84-8985-89c85d471858',
+  },
 ] as const
 
 export const CERTIFICATES = [

@@ -50,7 +50,7 @@ export default function Projects() {
           <article id="cloud-native" className="scroll-mt-8 border-y border-ink py-8 md:py-12">
             <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
-                <h3 className="max-w-lg font-display text-4xl leading-[1.02] font-bold tracking-tight uppercase md:text-5xl">
+                <h3 lang="en" className="max-w-lg font-display text-4xl leading-[1.02] font-bold tracking-tight uppercase md:text-5xl">
                   {t.projects.featured.name}<span className="text-accent">.</span>
                 </h3>
                 <p className="mt-4 font-mono text-xs leading-relaxed text-mute">{t.projects.featured.context}</p>
@@ -59,8 +59,8 @@ export default function Projects() {
                   GitHub <span aria-hidden="true" className="ml-2">↗</span>
                 </a>
                 <div className="mt-10 border-t border-line pt-5 font-mono text-xs leading-loose text-mute" aria-label="GitOps">
-                  GitHub Actions <span aria-hidden="true" className="text-accent">→</span> ACR<br />
-                  Argo CD <span aria-hidden="true" className="text-accent">→</span> AKS
+                  Jenkins <span aria-hidden="true" className="text-accent">→</span> ECR<br />
+                  Argo CD <span aria-hidden="true" className="text-accent">→</span> EKS
                 </div>
               </div>
               <dl className="lg:col-span-7">

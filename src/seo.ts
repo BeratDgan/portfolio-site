@@ -1,17 +1,17 @@
 import { dictionaries, type Lang } from './i18n'
-import { CERTIFICATES, FEATURED_REPO, GROUP_ITEMS, LANGUAGE_PATHS, LINKS, MARKDOWN_PATHS, PROJECTS, SITE_URL } from './content'
+import { CERTIFICATES, CREDENTIALS, FEATURED_REPO, GROUP_ITEMS, LANGUAGE_PATHS, LINKS, MARKDOWN_PATHS, PROJECTS, SITE_URL } from './content'
 import portrait from './assets/portrait.jpg'
 
 const metadata = {
   en: {
     title: 'Berat Doğan | Cloud & DevOps Engineer Intern',
-    description: 'Berat Doğan, DevOps Engineer Intern at Soliner and software engineering student. Kubernetes, Terraform, GitOps and cloud projects on Azure and AWS.',
+    description: 'Berat Doğan, DevOps Engineer Intern at Soliner and AWS Certified Cloud Practitioner. Kubernetes, Terraform, GitOps and cloud projects on AWS and Azure.',
     locale: 'en_US',
     imageAlt: 'Berat Doğan — Cloud, DevOps & Platform Engineering',
   },
   tr: {
     title: 'Berat Doğan | Bulut ve DevOps Mühendisi Stajyeri',
-    description: 'Berat Doğan, Soliner’de DevOps stajyeri ve Fırat Üniversitesi yazılım mühendisliği öğrencisi. Kubernetes, Terraform, GitOps, Azure ve AWS projeleri.',
+    description: 'Berat Doğan, Soliner’de DevOps stajyeri ve AWS Certified Cloud Practitioner. Kubernetes, Terraform, GitOps, AWS ve Azure projeleri.',
     locale: 'tr_TR',
     imageAlt: 'Berat Doğan — Bulut, DevOps ve Platform Mühendisliği',
   },
@@ -40,6 +40,15 @@ export function renderHead(lang: Lang) {
         worksFor: { '@type': 'Organization', name: t.experience.company },
         sameAs: LINKS.map(([, href]) => href),
         knowsAbout: GROUP_ITEMS.flat(),
+        hasCredential: CREDENTIALS.map((credential) => ({
+          '@type': 'EducationalOccupationalCredential',
+          name: `${credential.name} (${credential.code})`,
+          credentialCategory: 'certification',
+          url: credential.url,
+          dateCreated: credential.issued,
+          expires: credential.expires,
+          recognizedBy: { '@type': 'Organization', name: credential.issuer, url: 'https://aws.amazon.com/' },
+        })),
       },
       {
         '@type': 'WebSite',
@@ -107,6 +116,7 @@ export function renderMarkdown(lang: Lang) {
   GROUP_ITEMS.forEach((items, i) => lines.push(`### ${t.stack.groups[i]}`, '', ...items.map((item) => `- ${item}`), ''))
   lines.push(`## ${t.path.education}`, '')
   t.path.entries.forEach((entry) => lines.push(`### ${entry.place}`, '', entry.period, '', entry.detail, ''))
+  lines.push(`## ${t.path.certifications}`, '', ...CREDENTIALS.map((c) => `- [${c.name} (${c.code})](${c.url}) — ${c.issuer} · ${c.issued} → ${c.expires}`), '')
   lines.push(`## ${t.path.certificates}`, '', ...CERTIFICATES.map(([name, issuer]) => `- ${name} — ${issuer}`), '', `## ${t.nav.contact}`, '',
     '- [dgan.berat@gmail.com](mailto:dgan.berat@gmail.com)',
     ...LINKS.map(([label, href]) => `- [${label}](${href})`),

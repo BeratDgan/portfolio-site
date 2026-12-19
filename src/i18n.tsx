@@ -19,7 +19,7 @@ const en = {
     roleB: 'DevOps',
     roleC: 'Platform Engineering',
     blurb:
-      "I'm a DevOps intern at Soliner and a software engineering student at Fırat University. My work focuses on Kubernetes, CI/CD, and cloud deployments on Azure and AWS.",
+      "I'm a DevOps intern at Soliner, an AWS Certified Cloud Practitioner, and a final-year software engineering student at Fırat University. My work focuses on Kubernetes, CI/CD, and cloud deployments on AWS and Azure.",
     viewProjects: 'View projects',
     getInTouch: 'Get in touch',
     currentRole: 'DevOps intern @ Soliner',
@@ -37,13 +37,14 @@ const en = {
     p2: [
       "These days, I'm working on ",
       'Kubernetes, delivery pipelines, and cloud infrastructure',
-      '. At Soliner, my internship project brought together Terraform, AKS, and GitOps. For Trackruit, I deployed a Next.js application on AWS ECS Fargate and automated its releases with GitHub Actions.',
+      '. At Soliner, I built a Kubernetes platform on Azure AKS for my internship project, then moved it to AWS EKS with Terraform and Argo CD. For Trackruit, I deployed a Next.js application on AWS ECS Fargate and automated its releases with GitHub Actions.',
     ],
     portrait: 'Berat Doğan',
     portraitHint: 'hover the photo — reveals color',
     facts: [
       ['Location', 'Malatya, Türkiye'],
       ['University', 'Fırat University — Software Engineering, expected 2027'],
+      ['Certification', 'AWS Certified Cloud Practitioner (CLF-C02)'],
       ['Exchange', 'University of Maribor — Erasmus+, 2025'],
       ['Languages', 'Turkish (native) · English (B2)'],
     ],
@@ -54,11 +55,11 @@ const en = {
     role: 'DevOps Engineer Intern',
     period: 'Jul 2026 — Present',
     summary:
-      'Working on container deployments and Kubernetes configurations, alongside an AKS internship project.',
+      'Working on container deployments and Kubernetes configurations, alongside an internship project that started on AKS and moved to EKS.',
     bullets: [
       'Worked on containerization and Kubernetes deployment configurations in a BSS environment.',
       'Built reusable Helm charts with health probes and environment-specific values; tested Istio routing with an 80/20 traffic split in a lab application.',
-      'Set up Prometheus metrics, Grafana dashboards, Loki logs, and Alertmanager email notifications for the AKS project; investigated deployment, networking, and secret configuration issues.',
+      'Set up metrics, logging, and email alerts with Prometheus, Grafana, Loki, and Alertmanager; investigated deployment, networking, and secrets configuration issues on AKS and EKS.',
     ],
     exposureLabel: 'Team workflows',
     exposure: 'Gained exposure to Jenkins, Argo CD, Bitbucket, Harbor, and AWS EKS/ECR through the team’s workflows.',
@@ -77,23 +78,27 @@ const en = {
     featured: {
       name: 'Cloud Native Order Platform',
       context: 'Soliner internship project · 2026',
-      description: 'An order platform on Azure Kubernetes Service, built during my internship to work through infrastructure provisioning, GitOps delivery, and day-to-day cluster operations.',
+      description: 'An order platform I first built on Azure AKS with Terraform, Helm, GitHub Actions (OIDC), Argo CD, Key Vault, and Velero during my internship, then migrated to AWS EKS 1.35.',
       details: [
         {
-          title: 'Infrastructure & services',
-          body: 'Provisioned AKS with Terraform and deployed Node.js services and PostgreSQL with persistent storage using Helm.',
+          title: 'Infrastructure on AWS',
+          body: 'Provisioned the VPC, ECR, and EKS with Terraform and Terragrunt on S3 remote state. Used EBS CSI with encrypted gp3 volumes and EKS Pod Identity instead of long-lived access keys.',
         },
         {
           title: 'From commit to deployment',
-          body: 'Added tests, Helm validation, and Trivy image scanning to GitHub Actions. Published images to ACR using OIDC and configured Argo CD to sync deployments from Git.',
+          body: 'Moved all cluster components to an Argo CD app-of-apps with 20 applications. Jenkins runs 21 tests, scans images with Trivy, pushes them to ECR, and commits the new image tag to Git for Argo CD.',
         },
         {
-          title: 'Secrets & traffic',
-          body: 'Connected Azure Key Vault through External Secrets Operator and Workload Identity. Added NetworkPolicies and configured Istio-based canary delivery with Argo Rollouts.',
+          title: 'Traffic & canary releases',
+          body: 'Configured Istio with STRICT mTLS and an 80/20 version split, checked with 26,379 requests and 0 errors. Added Argo Rollouts canary releases that stop when the canary’s 5xx rate goes over 5%.',
         },
         {
-          title: 'Scaling & restore checks',
-          body: 'Configured HPA and recommendation-only VPA. Used Velero with CSI snapshots and verified restored PostgreSQL data files in a separate namespace.',
+          title: 'Security & messaging',
+          body: 'Added Keycloak login (OIDC with PKCE), NetworkPolicy, Kyverno, AWS Secrets Manager with External Secrets Operator, Kafka (KRaft) with a transactional outbox, HPA, and VPA recommendations.',
+        },
+        {
+          title: 'Backups & cost',
+          body: 'Backed up PostgreSQL to S3 with pg_dump and restored it to a separate database in 19 seconds. Kept the lab on free-tier instances and scaled worker nodes to zero when idle.',
         },
       ],
     },
@@ -126,9 +131,12 @@ const en = {
     ],
   },
   path: {
-    meta: 'Education & training',
+    meta: 'Education & certifications',
     title: 'The route so far',
     education: 'Education',
+    certifications: 'Certifications',
+    credentialValid: 'Valid',
+    credentialVerify: 'Verify on Credly',
     certificates: 'Courses & training',
     entries: [
       {
@@ -172,7 +180,7 @@ const tr: Dict = {
     roleB: 'DevOps',
     roleC: 'Platform Mühendisliği',
     blurb:
-      "Soliner'de DevOps stajyeriyim. Kubernetes, CI/CD ve Azure / AWS altyapılarıyla çalışıyorum; Fırat Üniversitesi'nde yazılım mühendisliği okuyorum.",
+      "Soliner'de DevOps stajyeriyim ve AWS Certified Cloud Practitioner sertifikam var. Kubernetes, CI/CD ve AWS / Azure altyapılarıyla çalışıyorum; Fırat Üniversitesi'nde yazılım mühendisliği son sınıf öğrencisiyim.",
     viewProjects: 'Projelere git',
     getInTouch: 'İletişime geç',
     currentRole: 'Soliner’de DevOps stajyeri',
@@ -190,13 +198,14 @@ const tr: Dict = {
     p2: [
       'Şu sıralar ağırlıklı olarak ',
       'Kubernetes, CI/CD ve bulut altyapısıyla',
-      " çalışıyorum. Soliner'deki staj projemde Terraform, AKS ve GitOps'u bir araya getirdim. Trackruit'te ise Next.js uygulamasını AWS ECS Fargate'e taşıyıp yayın sürecini GitHub Actions ile otomatikleştirdim.",
+      " çalışıyorum. Soliner'deki staj projemde Azure AKS üzerinde bir Kubernetes platformu kurdum, ardından Terraform ve Argo CD ile AWS EKS'e taşıdım. Trackruit'te ise Next.js uygulamasını AWS ECS Fargate'e dağıtıp yayın sürecini GitHub Actions ile otomatikleştirdim.",
     ],
     portrait: 'Berat Doğan',
     portraitHint: 'fotoğrafın üzerine gel — renklenir',
     facts: [
       ['Konum', 'Malatya, Türkiye'],
       ['Üniversite', 'Fırat Üniversitesi — Yazılım Mühendisliği, beklenen 2027'],
+      ['Sertifika', 'AWS Certified Cloud Practitioner (CLF-C02)'],
       ['Değişim', 'Maribor Üniversitesi — Erasmus+, 2025'],
       ['Diller', 'Türkçe (ana dil) · İngilizce (B2)'],
     ],
@@ -207,11 +216,11 @@ const tr: Dict = {
     role: 'DevOps Mühendisi Stajyeri',
     period: 'Tem 2026 — Devam ediyor',
     summary:
-      "Konteyner ve Kubernetes yapılandırmaları üzerinde çalışıyor, staj projemi AKS üzerinde geliştiriyorum.",
+      "Konteyner ve Kubernetes yapılandırmaları üzerinde çalışıyorum; AKS'te başlayıp EKS'e taşıdığım bir staj projesi geliştiriyorum.",
     bullets: [
       'BSS ortamında uygulamaların konteynerleştirilmesi ve Kubernetes dağıtım yapılandırmaları üzerinde çalıştım.',
       'Sağlık kontrolleri ve ortama özel değerlerle tekrar kullanılabilir Helm chart’ları hazırladım; laboratuvar uygulamasında Istio ile 80/20 trafik dağılımını denedim.',
-      'AKS projesinde Prometheus metrikleri, Grafana panoları, Loki logları ve Alertmanager e-posta bildirimlerini kurdum; dağıtım, ağ ve secret yapılandırma sorunlarını inceledim.',
+      'Prometheus, Grafana, Loki ve Alertmanager ile metrik, log ve e-posta alarm altyapısı kurdum; AKS ve EKS üzerindeki dağıtım, ağ ve secret yapılandırma sorunlarını inceledim.',
     ],
     exposureLabel: 'Ekipte tanıdığım iş akışları',
     exposure: 'Ekibin Jenkins, Argo CD, Bitbucket, Harbor ve AWS EKS/ECR iş akışlarını tanıma fırsatı buldum.',
@@ -230,23 +239,27 @@ const tr: Dict = {
     featured: {
       name: 'Cloud Native Order Platform',
       context: 'Soliner staj projesi · 2026',
-      description: 'Stajım sırasında Azure Kubernetes Service üzerinde geliştirdiğim sipariş platformu. Altyapının kurulumundan GitOps ile dağıtıma ve küme operasyonlarına kadar farklı aşamalarda çalıştım.',
+      description: 'Stajım sırasında önce Azure AKS üzerinde Terraform, Helm, GitHub Actions (OIDC), Argo CD, Key Vault ve Velero ile kurduğum, ardından AWS EKS 1.35’e taşıdığım sipariş platformu.',
       details: [
         {
-          title: 'Altyapı ve servisler',
-          body: 'AKS altyapısını Terraform ile oluşturdum. Node.js servislerini ve kalıcı depolama kullanan PostgreSQL’i Helm ile dağıttım.',
+          title: 'AWS altyapısı',
+          body: 'VPC, ECR ve EKS kaynaklarını S3 remote state kullanarak Terraform ve Terragrunt ile oluşturdum. Şifreli gp3 diskler için EBS CSI, uzun ömürlü erişim anahtarı yerine EKS Pod Identity kullandım.',
         },
         {
           title: 'Commit’ten dağıtıma',
-          body: 'GitHub Actions’a test, Helm doğrulama ve Trivy imaj taraması ekledim. OIDC ile ACR’a imaj gönderdim; Argo CD’yi Git’teki dağıtım tanımlarıyla senkronize çalışacak şekilde yapılandırdım.',
+          body: 'Kümedeki tüm bileşenleri 20 uygulamalı bir Argo CD app-of-apps yapısına taşıdım. Jenkins 21 testi çalıştırıyor, image’ları Trivy ile tarayıp ECR’ye gönderiyor ve yeni etiketi Argo CD için Git’e yazıyor.',
         },
         {
-          title: 'Secret yönetimi ve trafik',
-          body: 'Azure Key Vault’u External Secrets Operator ve Workload Identity ile bağladım. NetworkPolicy kuralları ekledim; Istio ve Argo Rollouts ile canary dağıtımını yapılandırdım.',
+          title: 'Trafik ve canary dağıtımı',
+          body: 'Istio’da STRICT mTLS ve 80/20 sürüm dağılımı yapılandırdım; 26.379 istekle ve 0 hatayla doğruladım. Canary’nin 5xx oranı %5’i geçince sürümü durduran Argo Rollouts canary dağıtımı ekledim.',
         },
         {
-          title: 'Ölçekleme ve geri yükleme',
-          body: 'HPA’yı ve yalnızca öneri üreten VPA’yı yapılandırdım. Velero ve CSI snapshot’larıyla yedekleme yaptım; ayrı bir namespace’e geri yüklenen PostgreSQL veri dosyalarını doğruladım.',
+          title: 'Güvenlik ve mesajlaşma',
+          body: 'Keycloak ile giriş (OIDC, PKCE), NetworkPolicy, Kyverno, External Secrets Operator ile AWS Secrets Manager, transactional outbox ile Kafka (KRaft), HPA ve VPA önerilerini ekledim.',
+        },
+        {
+          title: 'Yedekleme ve maliyet',
+          body: 'PostgreSQL’i pg_dump ile S3’e yedekledim ve ayrı bir veritabanına 19 saniyede geri yükledim. Ortamı free tier sunucularda tuttum, kullanılmadığında worker node sayısını sıfıra indirdim.',
         },
       ],
     },
@@ -279,9 +292,12 @@ const tr: Dict = {
     ],
   },
   path: {
-    meta: 'Eğitim ve kurslar',
+    meta: 'Eğitim ve sertifikalar',
     title: 'Bugüne kadarki rota',
     education: 'Eğitim',
+    certifications: 'Sertifikalar',
+    credentialValid: 'Geçerlilik',
+    credentialVerify: "Credly'de doğrula",
     certificates: 'Kurslar ve eğitimler',
     entries: [
       {
