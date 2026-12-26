@@ -51,6 +51,26 @@ for (const lang of ['en', 'tr']) {
   })
 }
 
+// Consecutive User-agent lines share the rules that follow them (RFC 9309).
+function robotsRules(robots, bot) {
+  const rules = []
+  let agents = []
+  let inRules = false
+  for (const line of robots.split(/\r?\n/)) {
+    const [, key, value] = line.match(/^\s*([\w-]+)\s*:\s*([^#]*?)\s*(?:#.*)?$/) ?? []
+    if (!key) continue
+    if (key.toLowerCase() === 'user-agent') {
+      if (inRules) agents = []
+      inRules = false
+      agents.push(value.toLowerCase())
+    } else {
+      inRules = true
+      if (agents.includes(bot.toLowerCase())) rules.push(`${key.toLowerCase()}: ${value}`)
+    }
+  }
+  return rules
+}
+
 test('sitemap, discovery and real 404 are generated', async () => {
   const sitemap = await readFile('dist/sitemap.xml', 'utf8')
   assert.equal([...sitemap.matchAll(/<url>/g)].length, 2)
@@ -59,7 +79,11 @@ test('sitemap, discovery and real 404 are generated', async () => {
   const llms = await readFile('dist/llms.txt', 'utf8')
   for (const path of ['/', '/tr/', '/en.md', '/tr.md']) assert.ok(llms.includes(`${origin}${path}`))
   const robots = await readFile('dist/robots.txt', 'utf8')
-  for (const bot of ['*', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'OAI-SearchBot', 'Google-Extended']) assert.ok(robots.includes(`User-agent: ${bot}\nAllow: /`))
+  for (const bot of ['*', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'OAI-SearchBot', 'Google-Extended']) {
+    const rules = robotsRules(robots, bot)
+    assert.ok(rules.includes('allow: /'), `${bot} is not allowed`)
+    assert.ok(!rules.some((rule) => /^disallow: ./.test(rule)), `${bot} has a Disallow rule`)
+  }
   assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`))
   assert.ok((await readFile('dist/404.html', 'utf8')).includes('content="noindex"'))
   assert.deepEqual(JSON.parse(await readFile('dist/_routes.json', 'utf8')).include, ['/', '/tr', '/tr/'])
